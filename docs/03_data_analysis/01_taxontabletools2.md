@@ -1,118 +1,148 @@
-# TaxonTableTools2
+# TaxonTableTools2: getting started
 
 [TaxonTableTools2](https://github.com/TillMacher/TaxonTableTools2) (TTT) is a
-graphical app for analysing and visualising DNA metabarcoding data, made for
-users without programming experience.
+graphical app to analyse and visualise DNA metabarcoding data – no programming
+required. It works with the output of APSCALE, APSCALE-blast and BOLDigger3, or
+any other pipeline that produces tables in the same format.
 
-**Input:** read table (APSCALE) + taxonomy table (APSCALE-blast or BOLDigger3)
-· **Output:** Taxon tables, plots (`.pdf` + interactive `.html`) and the data
-behind each plot
+**Input:** read table + taxonomy table · **Output:** Taxon tables (`.xlsx`),
+interactive plots (`.pdf` + `.html`) and result tables, all in your TTT project
+folder
 
 :::{warning}
-TTT2 is under active development. Check your results carefully and
+TTT is under active development. Check your results carefully and
 [report bugs](https://github.com/TillMacher/TaxonTableTools2/issues).
 :::
 
 ## 1. Start TTT
 
 ```bash
-conda activate TTT
+conda activate metabarcoding101
 taxontabletools2
 ```
 
-The interface opens in your web browser.
-
-```{todo}
-Add a screenshot of the start screen.
-```
+The interface opens in your web browser. The **🏠 Home** page contains a short
+built-in tutorial.
 
 ## 2. Create or select a project
 
-1. Enter the path to your **APSCALE projects folder**.
-2. TTT creates a `TTT_projects` folder there.
-3. Select your project in the dropdown and click **Open Active Project**.
+In the sidebar:
 
-Each project has two subfolders:
+1. **📂 Working directory:** enter the path to your `APSCALE_projects` folder.
+   TTT creates a `TTT_projects` folder there (click **Create "TTT_projects"
+   folder** if asked).
+2. **🗂️ Project:** select a project, or create one under **➕ Create new
+   project**.
+3. **📂 Open folder** opens the project folder; click **🔄 Refresh** after you
+   have copied new files into it.
 
 ```text
 TTT_projects/
 └── My_project/
-    ├── Import/         ← put your input tables here
-    └── TaXon_tables/   ← Taxon tables created by TTT
+    ├── Import/          ← put your read and taxonomy tables here
+    ├── TaXon_tables/    ← Taxon tables created by TTT (every version)
+    └── …                ← plots and results, one folder per module (created automatically)
 ```
 
 ## 3. Import your data
 
-Copy your **read table** and **taxonomy table** into the `Import` folder.
+Copy the **read table** and the **taxonomy table** into the `Import` folder.
 Supported formats: `.xlsx` and `.parquet.snappy`.
 
-```{todo}
-Show which files from the APSCALE and APSCALE-blast/BOLDigger3 outputs to copy
-(exact file names for the example dataset).
-```
+| | ESVs | OTUs |
+|---|---|---|
+| Read table (APSCALE, `11_read_table/data`) | `0_NAME_sequence_read_table_part_1.xlsx` | `1_NAME_group_read_table_part_1.xlsx` |
+| Taxonomy (APSCALE-blast) | `blastn_0_NAME_sequences_taxonomy.xlsx` | `blastn_1_NAME_groups_taxonomy.xlsx` |
+| Taxonomy (BOLDigger3) | `0_NAME_sequences_identification_result.xlsx` | `1_NAME_groups_identification_result.xlsx` |
+
+:::{important}
+Read table and taxonomy table must contain **exactly the same hashes**. Always
+combine ESV read table + ESV taxonomy, or OTU read table + OTU taxonomy.
+:::
+
+:::{tip}
+Your read table was split into several parts (`part_1`, `part_2`, …)? Use the
+`.parquet.snappy` read table instead – it always contains all samples.
+:::
 
 ## 4. Create a Taxon table
 
 Open **🧬 Create Taxon Table**:
 
-1. Select your read table (import format: *APSCALE*).
-2. Select your taxonomy table (import format: *APSCALE* for APSCALE-blast, or *BOLDigger*).
-3. Enter a name and create the table.
+1. **Read Table:** select your read table · import format **APSCALE**.
+2. **Taxonomy Table:** select your taxonomy table · import format **APSCALE**
+   (for APSCALE-blast) or **BOLDigger** (for BOLDigger3).
+3. **Output:** enter a name and choose `.xlsx` (or `.h5` for very large
+   tables). Click **🧬 Create Taxon Table**.
 
-TTT merges both into a **Taxon table** (with a metadata sheet) and saves it
-to `TaXon_tables`.
+TTT combines both tables into `TaXon_tables/NAME_taxon_table.xlsx`.
 
-## 5. Load and process the table
+## 5. Load the table
 
-Load the table with **Load Table** (click **Refresh** if it doesn't show up).
-
-In **🛠️ Table Processing** you can:
-
-- Merge replicates
-- Subtract or remove negative controls
-- Filter by reads (absolute or relative), taxa, samples or traits
-- Normalise (rarefy) read numbers
+In the sidebar under **📄 Taxon Table**, select the table and click **📥 Load
+Table**. The Home page now shows the number of samples, ESVs/OTUs, species and
+reads.
 
 :::{note}
-Each processing step creates a **new version** of the Taxon table. Refresh and
-reload the table before continuing with the next step.
+Every processing step creates a **new version** of the table (e.g.
+`…_taxon_table_merged.xlsx`). Click **📥 Continue with "…"** after a step, or
+load the new table in the sidebar. Your original table is never changed.
 :::
 
-```{todo}
-Walk through the processing steps for the example dataset, with the chosen
-settings and why.
-```
+## The Taxon table format
 
-## 6. Analyse and plot
+The Taxon table has two sheets.
 
-| Section | What you can do |
-|---------|-----------------|
-| 🖥️ Basic Stats | Reads and ESVs/OTUs per sample, taxonomic resolution |
-| 📈 Metabarcoding Basics | Read distribution per taxon, circular taxonomy plots, rarefaction curves |
-| 🌱 Alpha Diversity | Richness, Shannon diversity, Heip / Pielou evenness |
-| 🌎 Beta Diversity | Jaccard / Bray-Curtis (dis)similarity, PCoA, NMDS |
-| 🧪 Sample Comparison | Venn diagrams |
-| 🔍 Population Dynamics | Haplotype / intraspecific variation |
-| 📍 Biogeography, 📆 Time Series | Spatial and temporal patterns |
-| 🌿 GBIF Modules | Species name and occurrence checks via GBIF |
-| 🟢 Ecological Status Classes | Assessment indices (e.g. fish or diatom indices) |
+**Sheet 1 – "Taxon Table"**: one row per ESV/OTU
 
-```{todo}
-Check the section descriptions and add one worked example per section
-(settings + resulting figure) using the example dataset.
-```
+| Hash | Kingdom | Phylum | … | Species | Similarity | … *(further taxonomy columns, traits)* | Seq | Sample 1 | Sample 2 | … |
+|------|---------|--------|---|---------|------------|---|-----|----------|----------|---|
+
+Everything after the `Seq` column is a sample.
+
+**Sheet 2 – "Metadata Table"**: one row per sample
+
+| Samples | Latitude | Longitude | Date | 1 | 2 | … |
+|---------|----------|-----------|------|---|---|---|
+| `Lahn01_2025-05-12_A` | | | | `Lahn01` | `2025-05-12` | … |
+
+TTT splits each sample name at `_` into extra columns, and adds empty
+`Latitude`, `Longitude` and `Date` columns. **Metadata columns are what you
+group, colour and compare by** in the analyses, so it is worth filling them in.
+
+## 6. Edit tables and add metadata
+
+Open **📄 Taxon Table Editor** to edit the Taxon table or the Metadata table
+directly in the browser – e.g. add coordinates, sampling dates, habitat types
+or rename the automatic columns (`1` → `Site`). Changes are saved only when you
+click **💾 Apply Changes To File** (the active table file is overwritten).
+
+:::{tip}
+For many samples, it's easier to fill in the Metadata Table sheet in Excel:
+open the table file (**📄 Open active table** in the sidebar), edit the second
+sheet, save, close Excel and reload the table in TTT.
+:::
+
+## 7. Plot settings
+
+Open **⚙️ Settings** to change the look of all plots: layout template, colours
+(colour sequence and colour scale), font size, grid lines and the size of
+exported plots. A live example plot shows the result. Click **💾 Save
+Settings** to keep them for your next session.
+
+## 8. Basic stats
+
+**🖥️ Basic Stats** gives you a first overview: reads and ESVs/OTUs per sample,
+the taxonomic resolution (how many ESVs are assigned down to species, genus, …)
+and the most frequent taxa. Look here first – samples with very few reads or a
+poor taxonomic resolution stand out immediately.
+
+## Where are my results?
 
 All plots are saved automatically as `.pdf` and interactive `.html`, together
-with a table of the underlying data.
+with a table of the underlying data, in a subfolder of your TTT project named
+after the module. Processed Taxon tables are saved in `TaXon_tables`.
 
-## 7. Customise plots
+## Next step
 
-Use the **sidebar** to change plot size, fonts, colours, layout template,
-legend and more. Click **💾 Save Settings** to keep them for next time.
-
-## 8. Export
-
-```{todo}
-Describe how to export Taxon tables (`.xlsx` / `.h5`) and use them in other
-software (e.g. R).
-```
+{doc}`03_ttt_table_processing`

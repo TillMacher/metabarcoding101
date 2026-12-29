@@ -6,6 +6,7 @@ copyright = "2026, Till-Hendrik Macher"
 extensions = [
     "myst_parser",        # write pages in Markdown
     "sphinx_copybutton",  # copy button on code blocks
+    "sphinx_design",      # tabs (GUI / command line) and dropdowns (advanced boxes)
     "sphinx.ext.todo",    # {todo} placeholder boxes
 ]
 

@@ -1,0 +1,26 @@
+# One environment for all tools of the Metabarcoding 101 tutorial.
+# vsearch, swarm, blast+ and the browser for the database download are added by the installer (see env_installers).
+name: metabarcoding101
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools
+  - tk
+  - ipython
+  - pip:
+      # Read processing
+      - apscale>=5.0.0
+      - apscale_gui>=4.1.1
+      - apscale_nanopore>=2.2.1
+      - demultiplexer2>=1.1.6
+      - demultiplexer3>=1.0.1
+      # Taxonomic assignment
+      - apscale_blast>=3.0.5
+      - boldigger3>=3.0.3
+      # Data analysis
+      - taxontabletools2>=3.1.2
+      # chardet 6 causes a warning in requests
+      - chardet>=5.2.0,<6

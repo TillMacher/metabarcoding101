@@ -1,36 +1,52 @@
-# APSCALE data analysis
+# APSCALE analyze module
 
-APSCALE 4 includes an **analyze module**: a browser-based interface to add
-metadata to your project, check species names against GBIF, prepare data for
-publication and export filtered read tables.
+APSCALE includes an **analyze module**: a browser-based interface that works
+directly on the **read data store** of your project
+(`11_read_table/data/NAME_read_data_storage.duckdb`). It handles even very large
+datasets quickly, because it never loads the whole table into memory.
 
-**Input:** a finished APSCALE project (`11_read_table`) · **Output:** files in
-`12_analyze/data`
+**Input:** a finished APSCALE project · **Output:** files in `12_analyze/data`
 
 ## Start the analyze module
 
+::::{tab-set}
+:::{tab-item} GUI
+APSCALE-GUI → page **📊 Data Analysis** → **Open APSCALE analysis window**.
+:::
+:::{tab-item} Command line
 ```bash
-conda activate apscale4
-apscale --analyze
+conda activate metabarcoding101
+apscale --analyze PATH/TO/NAME_apscale
 ```
 
-Run this inside the project folder, or add the project path:
-`apscale --analyze PATH/TO/PROJECT`. The interface opens in your web browser.
+(or run `apscale --analyze` inside the project folder)
+:::
+::::
 
-```{todo}
-Add a screenshot of the analyze start page.
-```
+The interface opens in a new browser tab.
 
 ## Modules
 
-1. **Add sample metadata** – e.g. site, date, habitat, replicate
-2. **Add sequence metadata** – e.g. taxonomy from APSCALE-blast or BOLDigger3
-3. **Search GBIF species names** – harmonise species names with the GBIF backbone taxonomy
-4. **Perform GBIF validation** – validate species names via a GBIF occurrence record search
-5. **Prepare ENA upload** – prepare your data for submission to the European Nucleotide Archive
-6. **Export read tables** – filter by sample or sequence metadata and export, optionally split by metadata
+| Page | What you do there |
+|------|-------------------|
+| 1 · Add sample metadata | add information per sample, e.g. site, date, habitat, coordinates |
+| 2 · Add sequence metadata | add information per sequence, e.g. the taxonomy from APSCALE-blast or BOLDigger3 |
+| 3 · Search GBIF species names | harmonise species names with the GBIF backbone taxonomy |
+| 4 · Perform GBIF validation | check species names via GBIF occurrence records |
+| 5 · Prepare ENA upload | prepare your raw data and metadata for submission to the European Nucleotide Archive |
+| 6 · Export read tables | filter by sample or sequence metadata and export read tables, optionally split by a metadata column (e.g. one table per site) |
+
+A typical use:
+
+1. Add the taxonomy table as **sequence metadata** and your sample sheet as
+   **sample metadata**.
+2. **Export read tables**, e.g. only fish, only spring samples, or one table
+   per site.
+3. Use the exported tables (Excel or Parquet) in your own analyses, e.g. in
+   R or Python. They include the GBIF taxonomy and validation columns if you
+   ran these steps.
 
 ```{todo}
 Add a short walkthrough for each module with the example dataset (inputs,
-settings, outputs).
+settings, outputs), and screenshots.
 ```
