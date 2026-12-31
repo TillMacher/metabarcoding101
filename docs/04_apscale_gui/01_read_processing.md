@@ -18,13 +18,14 @@ The page has three parts:
   tagging scheme**. The Excel file opens: enter a sample name for every used
   tag combination and file pair, and save it.
 
-**3) Run Demultiplexer2**
+**3) Run Demultiplexer3**
 : Click **🔀 Begin demultiplexing**. The output is written to
   `02_demultiplexing/data`. If **Move raw files to 'processed'** is ticked, the
-  raw files are moved to `01_raw_data/processed`.
+  raw files are moved to `01_raw_data/processed`. Keep **Remove tag sequences
+  from the reads** ticked.
 
 How to fill in primer sets and tagging schemes, with an example:
-{doc}`../01_read_processing/01_demultiplexer2`.
+{doc}`../01_read_processing/01_demultiplexer3`.
 
 ## 🧬 APSCALE
 

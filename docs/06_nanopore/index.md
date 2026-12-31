@@ -19,7 +19,7 @@ APSCALE-Nanopore is part of the `metabarcoding101` environment
 | | Illumina (APSCALE) | Nanopore (APSCALE-Nanopore) |
 |---|---|---|
 | Reads | paired-end, merged | single long reads, both orientations |
-| Demultiplexing | Demultiplexer2 (separate step) | built in (index sequences, cutadapt) |
+| Demultiplexing | Demultiplexer3 (separate step) | built in (index sequences, cutadapt) |
 | Quality filter | expected errors (maxEE) | mean PHRED quality score |
 | Taxonomic assignment | separate step | built in (APSCALE-blast) |
 | Length range | one per project | **one per sample** – several markers in one run |
@@ -48,8 +48,8 @@ conda activate metabarcoding101
 apscale_nanopore gui
 ```
 
-In the sidebar, enter the path to your `APSCALE_projects` folder, create the
-database folder, and create or select a project.
+In the sidebar, click **📂 Select projects folder** and select your
+`APSCALE_projects` folder. Then create or select a project.
 :::
 :::{tab-item} Command line
 ```bash

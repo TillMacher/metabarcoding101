@@ -7,7 +7,7 @@ double-click, in a single conda environment called `metabarcoding101`:
 - [APSCALE-blast](https://github.com/TillMacher/apscale_blast)
 - [APSCALE-Nanopore](https://github.com/TillMacher/apscale_nanopore)
 - [BOLDigger3](https://github.com/DominikBuchner/boldigger3)
-- [Demultiplexer2](https://github.com/DominikBuchner/demultiplexer2) and [Demultiplexer3](https://github.com/DominikBuchner/demultiplexer3)
+- [Demultiplexer3](https://github.com/DominikBuchner/demultiplexer3)
 - [TaxonTableTools2](https://github.com/TillMacher/TaxonTableTools2) (TTT)
 - the command-line programs **vsearch**, **swarm**, **cutadapt** and **blast+**
 

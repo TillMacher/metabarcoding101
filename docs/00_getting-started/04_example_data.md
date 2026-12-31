@@ -62,6 +62,7 @@ APSCALE-GUI. After this tutorial, your projects folder will look like this:
 APSCALE_projects/
 ├── APSCALE_databases/          ← reference databases (shared by all projects)
 ├── APSCALE_tagging_schemes/    ← tagging schemes for demultiplexing
+├── APSCALE_primersets/         ← primer sets for demultiplexing
 ├── tutorial_apscale/           ← the APSCALE project (read processing + taxonomy)
 └── TTT_projects/
     └── tutorial/               ← the TaxonTableTools2 project (data analysis)

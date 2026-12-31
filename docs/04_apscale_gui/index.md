@@ -1,7 +1,7 @@
 # Overview
 
 **[APSCALE-GUI](https://github.com/TillMacher/apscale_gui)** is a graphical
-interface for Demultiplexer2, APSCALE, APSCALE-blast and BOLDigger3. It runs in
+interface for Demultiplexer3, APSCALE, APSCALE-blast and BOLDigger3. It runs in
 your web browser and guides you from the raw sequencing data to the taxonomy
 table – no commands needed. It runs exactly the same steps as the command-line
 chapters, so you can switch between both at any time.
@@ -28,7 +28,7 @@ terminal (e.g. `http://localhost:8501`) into the browser you want.
 | Section | Page | What you do there |
 |---------|------|-------------------|
 | Start | 🏠 Home | overview of the active project (raw files, demultiplexed files, FASTA files, databases), installed tools and versions, links and citations |
-| Raw Data Processing | 🔀 Demultiplexing | primer set, tagging scheme, Demultiplexer2 |
+| Raw Data Processing | 🔀 Demultiplexing | primer set, tagging scheme, Demultiplexer3 |
 | | 🧬 APSCALE | settings and run of the read processing |
 | Taxonomic Assignment | 🎯 APSCALE-BLAST | download databases, run BLAST |
 | | 🔎 BOLDigger3 | download the BOLD database, run BOLDigger3 |
@@ -38,16 +38,23 @@ terminal (e.g. `http://localhost:8501`) into the browser you want.
 
 1. Create a folder for all your projects, e.g. `APSCALE_projects` on your
    desktop (no spaces in the path!).
-2. In the sidebar under **📂 Working directory**, paste the path to this folder
-   and click **💾 Remember project folder**.
-3. Click **Create database and tagging scheme folders**.
+2. In the sidebar under **📂 Projects folder**, click **📂 Select projects
+   folder** and select this folder. It is remembered for the next start.
+   The shared folders are created automatically:
 
 ```text
 APSCALE_projects/
 ├── APSCALE_databases/         ← shared by all projects
 ├── APSCALE_tagging_schemes/   ← shared by all projects
+├── APSCALE_primersets/        ← shared by all projects
 └── My_project_apscale/        ← one folder per project
 ```
+
+:::{tip}
+Selected the wrong folder? No problem. If you select a single project, a folder
+inside of it or the folder above, APSCALE-GUI finds the right projects folder and
+tells you which one it uses.
+:::
 
 ## Create a project
 

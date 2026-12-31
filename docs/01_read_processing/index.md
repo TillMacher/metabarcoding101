@@ -5,13 +5,13 @@ sequences.
 
 | Step | Tool | Input | Output |
 |------|------|-------|--------|
-| Demultiplexing | {doc}`01_demultiplexer2` | raw `.fastq.gz` files (one pair per library) | one `.fastq.gz` pair per sample |
+| Demultiplexing | {doc}`01_demultiplexer3` | raw `.fastq.gz` files (one pair per library) | one `.fastq.gz` pair per sample |
 | Processing | {doc}`02_apscale` | demultiplexed `.fastq.gz` files | read tables (`.xlsx`, `.parquet`) + sequences (`.fasta`) |
 
 **Environment:** `conda activate metabarcoding101`
 
 ```text
- 01_raw_data ──► Demultiplexer2 ──► 02_demultiplexing
+ 01_raw_data ──► Demultiplexer3 ──► 02_demultiplexing
                                         │
    APSCALE:  PE merging → primer trimming → quality filtering →
              dereplication → denoising (ESVs) → [swarm] →

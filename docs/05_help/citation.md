@@ -5,7 +5,7 @@ and databases they rely on.
 
 ## Example methods paragraph
 
-> Raw reads were demultiplexed with Demultiplexer2 and processed with APSCALE
+> Raw reads were demultiplexed with Demultiplexer3 and processed with APSCALE
 > v5.0 (Buchner et al. 2022): paired-end merging, primer trimming and quality
 > filtering (maxEE = 1, 195–215 bp) with vsearch (Rognes et al. 2016) and
 > cutadapt (Martin 2011), followed by denoising (alpha = 2, minimum size = 4)
@@ -35,15 +35,15 @@ TaxonTableTools2
   explore and visualise DNA metabarcoding data. *Molecular Ecology Resources*,
   21, 1705–1714. <https://doi.org/10.1111/1755-0998.13358>
 
-Demultiplexer2
-: Please cite the [GitHub repository](https://github.com/DominikBuchner/demultiplexer2).
+Demultiplexer3
+: Please cite the [GitHub repository](https://github.com/DominikBuchner/demultiplexer3).
 
 APSCALE-blast
 : Please cite the [GitHub repository](https://github.com/TillMacher/apscale_blast),
   BLAST+ and the database(s) you used.
 
 ```{todo}
-Add paper references for Demultiplexer2, APSCALE-blast, APSCALE-Nanopore and
+Add paper references for Demultiplexer3, APSCALE-blast, APSCALE-Nanopore and
 TTT2 once published.
 ```
 

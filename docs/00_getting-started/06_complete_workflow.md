@@ -44,13 +44,10 @@ same step without the GUI.
    apscale_gui
    ```
 
-2. The GUI opens in your browser. In the **sidebar** under **📂 Working
-   directory**, paste the path to your empty `APSCALE_projects` folder, e.g.
-   `C:\Users\you\Desktop\APSCALE_projects` (Windows) or
-   `/Users/you/Desktop/APSCALE_projects` (macOS).
-3. Click **💾 Remember project folder**, so you don't have to enter it again.
-4. Click **Create database and tagging scheme folders**. This creates
-   `APSCALE_databases` and `APSCALE_tagging_schemes`.
+2. The GUI opens in its own window. In the **sidebar** under **📂 Projects
+   folder**, click **📂 Select projects folder** and select your empty
+   `APSCALE_projects` folder. The GUI remembers it for the next start and creates
+   `APSCALE_databases`, `APSCALE_tagging_schemes` and `APSCALE_primersets`.
 :::
 :::{tab-item} Command line
 ```bash
@@ -61,12 +58,6 @@ cd APSCALE_projects
 ```
 :::
 ::::
-
-:::{tip}
-How to copy a folder path: **Windows** – click into the address bar of the
-Explorer window and copy. **macOS** – select the folder in Finder, press
-`Option` + `Cmd` + `C`.
-:::
 
 ### Step 2 · Create a project
 
@@ -115,8 +106,8 @@ tag combination in which file is which sample).
 1. Open **➕ Create new primer set**, enter the name `fwhF2-fwhR2n` and
    `2` as number of primers (= number of tags per direction), and click
    **⚙️ Create primer set**.
-2. Select the new primer set and click **📄 Open selected primer set**. Fill in
-   the three sheets and save the file:
+2. The Excel file opens. Fill in the three sheets and save the file. (To open it
+   again, select the primer set and click **📄 Open selected primer set**.)
 
    | Sheet | Content |
    |-------|---------|
@@ -140,19 +131,19 @@ tag combination in which file is which sample).
 
 **4c · Run**
 
-Select the tagging scheme and click **🔀 Begin demultiplexing**. Follow the
-progress in the terminal. The 24 demultiplexed files (12 samples × R1/R2) are
+Select the tagging scheme and click **🔀 Begin demultiplexing**. Keep the default
+options. The progress is shown in the GUI and in the terminal. The 24 demultiplexed files (12 samples × R1/R2) are
 written to `02_demultiplexing/data`, and the raw files are moved to
 `01_raw_data/processed`.
 
 :::{admonition} Is my result OK?
 :class: tip
 The terminal reports how many reads matched a tag combination per file pair.
-For the example data, expect roughly **80–90 %**. Values far below 50 % usually
+For the example data, expect about **92–93 %**. Values far below 50 % usually
 mean wrong tag sequences or a wrong primer set.
 :::
 
-→ Details and command line: {doc}`../01_read_processing/01_demultiplexer2`
+→ Details and command line: {doc}`../01_read_processing/01_demultiplexer3`
 
 ### Step 5 · Process the reads with APSCALE
 
@@ -273,8 +264,9 @@ database. See {doc}`../02_taxonomic_assignment/index` for which tool to use when
    taxontabletools2
    ```
 
-2. In the sidebar under **📂 Working directory**, enter the path to your
-   `APSCALE_projects` folder. Click **Create "TTT_projects" folder** if asked.
+2. In the sidebar under **📂 Projects folder**, click **📂 Select projects folder**
+   and select the same `APSCALE_projects` folder as before. Click **➕ Create
+   "TTT_projects" here** if asked.
 3. Open **➕ Create new project**, enter `tutorial`, click **⚙️ Create
    project** and select it as **Active project**.
 4. Copy these two files into `TTT_projects/tutorial/Import` (**📂 Open folder**

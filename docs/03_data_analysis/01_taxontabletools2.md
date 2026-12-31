@@ -28,9 +28,10 @@ built-in tutorial.
 
 In the sidebar:
 
-1. **📂 Working directory:** enter the path to your `APSCALE_projects` folder.
-   TTT creates a `TTT_projects` folder there (click **Create "TTT_projects"
-   folder** if asked).
+1. **📂 Projects folder:** click **📂 Select projects folder** and select your
+   `APSCALE_projects` folder (the same as in APSCALE-GUI). You can
+   also select an existing `TTT_projects` folder or a single project. No TTT projects
+   yet? Click **➕ Create "TTT_projects" here**.
 2. **🗂️ Project:** select a project, or create one under **➕ Create new
    project**.
 3. **📂 Open folder** opens the project folder; click **🔄 Refresh** after you

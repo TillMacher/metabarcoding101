@@ -11,7 +11,7 @@ browser. Command-line users find the matching commands on every page.
  raw reads (FASTQ)
         │
         ▼
- 1. Read processing         Demultiplexer2 → APSCALE
+ 1. Read processing         Demultiplexer3 → APSCALE
         │                   → read tables (ESVs + OTUs) + sequences (FASTA)
         ▼
  2. Taxonomic assignment    APSCALE-blast  and/or  BOLDigger3
@@ -37,11 +37,11 @@ the whole workflow with the example dataset in about one hour.
 | Tool | What it does | Source |
 |------|--------------|--------|
 | **Installer** | Installs everything with a double-click (Windows & macOS) | [GitHub](https://github.com/TillMacher/metabarcoding101) |
-| **Demultiplexer2** | Sorts paired-end Illumina reads into samples by their inline tags | [GitHub](https://github.com/DominikBuchner/demultiplexer2) |
+| **Demultiplexer3** | Sorts paired-end Illumina reads into samples by their inline tags | [GitHub](https://github.com/DominikBuchner/demultiplexer3) |
 | **APSCALE** | Turns raw reads into read tables (merging, trimming, filtering, denoising, clustering) | [GitHub](https://github.com/DominikBuchner/apscale) |
 | **APSCALE-blast** | Assigns taxonomy with BLAST against local reference databases; GBIF validation | [GitHub](https://github.com/TillMacher/apscale_blast) |
 | **BOLDigger3** | Assigns taxonomy against the BOLD Systems v5 database | [GitHub](https://github.com/DominikBuchner/boldigger3) |
-| **APSCALE-GUI** | Graphical interface for Demultiplexer2, APSCALE, APSCALE-blast and BOLDigger3 | [GitHub](https://github.com/TillMacher/apscale_gui) |
+| **APSCALE-GUI** | Graphical interface for Demultiplexer3, APSCALE, APSCALE-blast and BOLDigger3 | [GitHub](https://github.com/TillMacher/apscale_gui) |
 | **APSCALE-Nanopore** | The same workflow for Oxford Nanopore data, incl. live processing | [GitHub](https://github.com/TillMacher/apscale_nanopore) |
 | **TaxonTableTools2** | Processes, analyses and plots Taxon tables (diversity, ordination, GBIF, indices) | [GitHub](https://github.com/TillMacher/TaxonTableTools2) |
 
@@ -51,8 +51,8 @@ All tools are installed into **one conda environment** called
 :::
 
 :::{admonition} Tested versions
-This tutorial was written for APSCALE 5.0, APSCALE-GUI 4.0, APSCALE-blast 3.0,
-APSCALE-Nanopore 2.0, BOLDigger3 3.0, Demultiplexer2 1.1 and
+This tutorial was written for APSCALE 5.0, APSCALE-GUI 4.1, APSCALE-blast 3.0,
+APSCALE-Nanopore 2.0, BOLDigger3 3.0, Demultiplexer3 1.0 and
 TaxonTableTools2 3.0 (December 2026). Newer versions may look slightly different.
 :::
 
@@ -93,7 +93,7 @@ Type commands into the conda terminal.
 :caption: 1 · Read processing
 
 01_read_processing/index
-01_read_processing/01_demultiplexer2
+01_read_processing/01_demultiplexer3
 01_read_processing/02_apscale
 ```
 
